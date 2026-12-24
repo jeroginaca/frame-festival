@@ -1,0 +1,17 @@
+---
+/** Webflow-style responsive image: /images/{name}.png plus its -p-{width} variants. */
+interface Props {
+  name: string;
+  class: string;
+  width: string;
+  sizes: string;
+  /** Intrinsic width of the original file. */
+  fullWidth: number;
+  variants?: number[];
+}
+const { name, class: className, width, sizes, fullWidth, variants = [500, 800, 1080] } = Astro.props;
+const src = `/images/${name}.png`;
+const srcset = [...variants.map((w) => `/images/${name}-p-${w}.png ${w}w`), `${src} ${fullWidth}w`].join(", ");
+---
+
+<img src={src} loading="lazy" width={width} sizes={sizes} alt="" srcset={srcset} class={className} />

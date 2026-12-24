@@ -1,0 +1,15 @@
+---
+import Img from "./Img.astro";
+
+export interface Props {
+  name: string;
+  role: string;
+  number: string;
+  image: { name: string; fullWidth: number };
+  hover: { name: string; fullWidth: number; variants?: number[] };
+}
+const { name, role, number, image, hover } = Astro.props;
+const shared = { width: "719", sizes: "(max-width: 767px) 100vw, 719px" };
+---
+
+<div class="speaker-card"><Img {...shared} {...image} class="speaker-image" /><Img {...shared} {...hover} class="speaker-image hover" /><div class="soeaker-card_text-container"><div class="speaker-card_text-top"><h3 class="speaker-card_text-heading">{name}</h3><p class="speaker-number">{number}</p></div><p class="speaker-card_text-small">{role}</p><div class="black-bg-cards"></div></div></div>

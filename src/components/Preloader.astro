@@ -1,0 +1,11 @@
+---
+import Img from "./Img.astro";
+
+const images = ["mask-group-7", "mask-group-6", "mask-group-5", "mask-group-4"];
+---
+
+<div class="pre-loader"><div class="pre-loader_sticky-images-container">{
+  images.map((name) => (
+    <div class="image-parent"><Img name={name} fullWidth={1732} width="866" sizes="(max-width: 991px) 100vw, 866px" class="image-7" /></div>
+  ))
+}<h2 class="preloader-logo">FRAME FESTIVAL</h2><div class="black-50"></div></div></div>

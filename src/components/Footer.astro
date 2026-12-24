@@ -1,0 +1,15 @@
+---
+const linkGroups = [
+  ["Line UP", "TICKETS", "FAQs", "contact"],
+  ["INSTAGRAM", "linkedin"],
+];
+const statements = ["Curated", "Culture-first", "Focused on quality", "Designed for creators"];
+---
+
+<div class="footer-wrapper"><div class="herp-spacer"></div><footer class="footer"><div class="footer-container"><div class="footer-toplinks"><div class="footer-top_right">{
+  linkGroups.map((links) => (
+    <div class="footer_links">{links.map((label) => <div class="footer-link"><a href="#" class="small-text cyan">{label}</a></div>)}</div>
+  ))
+}</div><div class="footer-top_left"><div class="footer_links"><p class="small-text cyan">MARCH 12 - 14</p><p class="small-text cyan">2026</p><p class="small-text cyan">barcelona</p></div></div></div><div class="footer-midde">{
+  statements.map((text) => <div class="footer-h3-parent"><h3 class="footer-h3">{text}</h3></div>)
+}</div><div class="footer-bottom"><h2 class="footer-logo">FRAME FESTIVAL</h2></div></div></footer></div>

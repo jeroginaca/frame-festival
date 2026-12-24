@@ -1,0 +1,33 @@
+---
+import Img from "./Img.astro";
+
+const cards = [
+  {
+    label: "Talks & Panels",
+    heading: "Conversations with directors, motion designers and creative studios.",
+    image: "mask-group-4",
+    circleFirst: true,
+  },
+  {
+    label: "Video Art & Installations",
+    heading: "Site-specific visual pieces presented in gallery-like spaces.",
+    image: "mask-group-5",
+  },
+  {
+    label: "Live AV Performances",
+    heading: "Artists performing with sound, light & moving image.",
+    image: "mask-group-6",
+  },
+  {
+    label: "Official Selections",
+    heading: "Short films & experimental works curated from international submissions.",
+    image: "mask-group-7",
+  },
+];
+---
+
+<section class="scroll_component"><div class="container"><div class="scroll_wrap-2"><div class="scroll_track-2"><div class="scroll_list-2">{
+  cards.map(({ label, heading, image, circleFirst }) => (
+    <div class="scroll_element"><div class="scroll-heading"><p class="small-text white">{label}</p><h2 class="heading-48 short">{heading}</h2></div><div class="image-container">{circleFirst && <div class="white-circle small"></div>}<Img name={image} fullWidth={1732} width="400" sizes="(max-width: 479px) 100vw, 400px" class="scroll_image" />{!circleFirst && <div class="white-circle small"></div>}</div></div>
+  ))
+}</div></div></div></div></section>

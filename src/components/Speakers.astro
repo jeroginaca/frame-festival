@@ -1,0 +1,42 @@
+---
+import SpeakerCard, { type Props as Speaker } from "./SpeakerCard.astro";
+
+const rows: Speaker[][] = [
+  [
+    {
+      name: "Charles Richards",
+      role: "writer and director",
+      number: "00",
+      image: { name: "mask-group", fullWidth: 1438 },
+      hover: { name: "speaker-hover-1", fullWidth: 1740, variants: [500, 800] },
+    },
+    {
+      name: "Sussana wright",
+      role: "costume designer",
+      number: "01",
+      image: { name: "mask-group-1", fullWidth: 1440 },
+      hover: { name: "speaker-hover-4", fullWidth: 1940 },
+    },
+  ],
+  [
+    {
+      name: "Layla Richards",
+      role: "independent filmaking",
+      number: "02",
+      image: { name: "mask-group-2", fullWidth: 1438 },
+      hover: { name: "speaker-hover-3", fullWidth: 1632 },
+    },
+    {
+      name: "Stefan Brown",
+      role: "Sound designer",
+      number: "03",
+      image: { name: "mask-group-3", fullWidth: 1440 },
+      hover: { name: "speaker-hover-2", fullWidth: 1740 },
+    },
+  ],
+];
+---
+
+<section class="speakers-section"><div class="w-layout-blockcontainer speakers-max-width w-container"><div class="speakers-heading"><p data-anim="speakers-lead" class="small-text white">Featured Artists</p><h2 data-anim="speakers-title" class="heading-48 center">A curated lineup of international and local creators</h2></div><div class="speakers-container">{
+  rows.map((row) => <div class="speakers-row">{row.map((speaker) => <SpeakerCard {...speaker} />)}</div>)
+}</div></div></section>

@@ -1,0 +1,9 @@
+---
+import Img from "./Img.astro";
+
+const facts = ["2 days", "3 venues", "60+ works", "30+ artists"];
+const large = { width: "413.5", sizes: "(max-width: 479px) 100vw, 414px", variants: [500] };
+const small = { width: "385", sizes: "(max-width: 479px) 100vw, 385px" };
+---
+
+<section class="details-section"><div class="details-container"><div class="details-headings_container">{facts.map((fact) => <h2 class="h2">{fact}</h2>)}<div class="white-circle medium"></div><div class="white-circle medium _2"></div></div></div><div class="absolute-images-container"><Img {...large} name="details-1" fullWidth={827} class="absolute-image _1" /><Img {...small} name="details-3" fullWidth={914} variants={[500, 800]} class="absolute-image _4" /><Img {...small} name="details-4" fullWidth={770} variants={[500]} class="absolute-image _3" /><Img {...large} name="details-2" fullWidth={829} class="absolute-image _2" /></div></section>
